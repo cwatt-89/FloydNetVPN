@@ -8,6 +8,8 @@ A VPN for reaching FloydNet from anywhere, with apps for Mac and Windows.
 
 ## Install
 
+Download the file for your computer from [Releases](../../releases/latest).
+
 - **Mac:** open `FloydNetVPN.dmg` and drag the app to Applications.
   - The app isn't signed, so on first launch go to System Settings → Privacy & Security → **Open Anyway**.
   - Installing the helper asks for your Mac password once.
