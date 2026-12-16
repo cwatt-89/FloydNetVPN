@@ -1,0 +1,14 @@
+[Unit]
+Description=FloydNet VPN dynamic DNS (Cloudflare)
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/fnvpn/cloudflare.token
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/local/lib/fnvpn/fnvpn-ddns.py
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/fnvpn

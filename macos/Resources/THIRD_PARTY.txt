@@ -1,0 +1,6 @@
+FloydNet VPN for Mac bundles these programs, unmodified, in Contents/Resources/helper:
+
+  wireguard-go  — MIT License. Source: https://git.zx2c4.com/wireguard-go
+  wg (wireguard-tools) — GNU GPL v2. Source: https://git.zx2c4.com/wireguard-tools
+
+WireGuard is a registered trademark of Jason A. Donenfeld.

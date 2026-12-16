@@ -1,0 +1,27 @@
+! FloydNet VPN — changes for FloydRouter (Cisco 1921, IOS 15.4).
+! NAT is classic inside/outside (Gi0/0 inside, Gi0/1 outside) — NOT NVI. An NVI-style
+! `ip nat source static …` is accepted but never applied here (no `ip nat enable` interfaces).
+! Paste in config mode (conf t). Line 1 applied 2026-12-16; line 2 corrected to classic NAT the same day.
+
+! 1. Keep DHCP from handing out the VPN VM's static address.
+ip dhcp excluded-address 192.168.0.160
+
+! 2. Forward WireGuard from the Internet to the VPN VM (classic static NAT).
+!    Gi0/1 = WAN (DHCP from Midco). Only UDP 51820 is exposed; WireGuard ignores
+!    any packet without a valid device key, so the port looks closed to scanners.
+ip nat inside source static udp 192.168.0.160 51820 interface GigabitEthernet0/1 51820
+
+end
+write memory
+
+! Check:
+!   show ip nat translations | include 51820     (expect udp <public>:51820 192.168.0.160:51820)
+!   show ip dhcp excluded-address    (15.x: show run | include excluded)
+!
+! Undo:
+!   no ip nat inside source static udp 192.168.0.160 51820 interface GigabitEthernet0/1 51820
+!   no ip dhcp excluded-address 192.168.0.160
+
+# Self-service registration (added 2026-12-16): new devices register over HTTPS.
+ip nat inside source static tcp 192.168.0.160 443 interface GigabitEthernet0/1 443
+# Undo: no ip nat inside source static tcp 192.168.0.160 443 interface GigabitEthernet0/1 443

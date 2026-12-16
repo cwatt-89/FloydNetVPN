@@ -1,0 +1,12 @@
+build/
+__pycache__/
+*.fnvpn
+.DS_Store
+windows/bin/
+windows/obj/
+windows/publish/
+dist/
+.build/
+.swiftpm/
+*.bak*
+windows/third_party/*.zip

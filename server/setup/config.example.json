@@ -1,0 +1,16 @@
+{
+  "realm": "AD.FLOYDNETGROUP.COM",
+  "dc_host": "floyddc.ad.floydnetgroup.com",
+  "ldap_base": "DC=ad,DC=floydnetgroup,DC=com",
+  "vpn_group_dn": "CN=FloydNet-VPN Users,CN=Users,DC=ad,DC=floydnetgroup,DC=com",
+  "tunnel_cidr": "10.99.0.0/24",
+  "lan_cidrs": ["192.168.0.0/24"],
+  "dns_server": "192.168.0.150",
+  "dns_domains": ["ad.floydnetgroup.com"],
+  "endpoint": "vpn.floydnetgroup.org:51820",
+  "listen_port": 51820,
+  "auth_port": 8080,
+  "session_hours": 12,
+  "max_failures": 5,
+  "lockout_minutes": 15
+}

@@ -1,0 +1,14 @@
+version: 2
+ethernets:
+  lan:
+    match:
+      driver: hv_netvsc
+    set-name: eth0
+    dhcp4: false
+    addresses: [@VM_IP@/24]
+    routes:
+      - to: default
+        via: @GATEWAY@
+    nameservers:
+      addresses: [@DNS@]
+      search: [ad.floydnetgroup.com]

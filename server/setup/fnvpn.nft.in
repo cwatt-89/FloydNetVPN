@@ -1,0 +1,44 @@
+#!/usr/sbin/nft -f
+# FloydNet VPN gate. @LAN_IF@ / @WG_IF@ / @TUNNEL@ / @SERVER_IP@ / @LAN@ / @WG_PORT@ /
+# @AUTH_PORT@ / @REG_PORT@ are filled in by install.sh.
+table inet fnvpn
+delete table inet fnvpn
+table inet fnvpn {
+    # Tunnel IPs that have signed in. The login service adds them with a timeout.
+    set authorized {
+        type ipv4_addr
+        flags timeout
+    }
+
+    chain input {
+        type filter hook input priority filter; policy drop;
+        iif lo accept
+        ct state established,related accept
+        ct state invalid drop
+        # From the LAN: WireGuard, SSH for admin, ping.
+        udp dport @WG_PORT@ accept
+        iifname "@LAN_IF@" ip saddr { @LAN@ } tcp dport 22 accept
+        iifname "@LAN_IF@" icmp type echo-request accept
+        meta l4proto ipv6-icmp accept
+        udp sport 67 udp dport 68 accept
+        # From anywhere: self-service device registration (HTTPS, pinned cert).
+        tcp dport @REG_PORT@ accept
+        # From the tunnel: only the login service and ping, signed in or not.
+        iifname "@WG_IF@" ip daddr @SERVER_IP@ tcp dport @AUTH_PORT@ accept
+        iifname "@WG_IF@" icmp type echo-request accept
+    }
+
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        # Signed-out peers get nothing, even on connections opened before expiry.
+        iifname "@WG_IF@" ip saddr != @authorized drop
+        ct state established,related accept
+        iifname "@WG_IF@" oifname "@LAN_IF@" ip saddr @TUNNEL@ ip daddr { @LAN@ } accept
+    }
+
+    chain postrouting {
+        type nat hook postrouting priority srcnat; policy accept;
+        # LAN devices see VPN users as this VM, so the router needs no extra routes.
+        oifname "@LAN_IF@" ip saddr @TUNNEL@ masquerade
+    }
+}

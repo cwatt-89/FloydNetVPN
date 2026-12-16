@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>FloydNetVPN</AssemblyName>
+    <RootNamespace>FloydNetVPN</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/FloydNetVPN.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <Version>0.1.0</Version>
+    <Product>FloydNet VPN</Product>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.22" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.22" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.22" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/FloydNetVPN.ico" />
+    <EmbeddedResource Include="../clients/server.json" LogicalName="server.json" />
+    <Compile Remove="third_party/**;publish/**" />
+  </ItemGroup>
+  <!-- The signed WireGuardNT DLL for the target architecture is embedded; installing the
+       helper writes it next to the installed exe, so the download is one file. -->
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-x64'">
+    <EmbeddedResource Include="third_party/wireguard-nt/bin/amd64/wireguard.dll" LogicalName="wireguard.dll" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-arm64'">
+    <EmbeddedResource Include="third_party/wireguard-nt/bin/arm64/wireguard.dll" LogicalName="wireguard.dll" />
+  </ItemGroup>
+</Project>

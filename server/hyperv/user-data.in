@@ -1,0 +1,35 @@
+#cloud-config
+hostname: floydvpn
+fqdn: floydvpn.ad.floydnetgroup.com
+manage_etc_hosts: true
+timezone: America/Chicago
+users:
+  - name: fnadmin
+    gecos: FloydNet VPN admin
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - @SSH_KEY@
+ssh_pwauth: false
+disable_root: true
+package_update: true
+package_upgrade: true
+packages:
+  - hyperv-daemons
+  - unattended-upgrades
+  - qrencode
+write_files:
+  - path: /etc/ssh/sshd_config.d/10-fnvpn.conf
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      AllowUsers fnadmin
+  - path: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+runcmd:
+  - systemctl restart ssh

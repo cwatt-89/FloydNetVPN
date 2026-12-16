@@ -1,0 +1,11 @@
+{
+  "format": "fnvpn-client/1",
+  "name": "FloydNet",
+  "register_urls": [
+    "https://vpn.floydnetgroup.org:443",
+    "https://192.168.0.160:443"
+  ],
+  "cert_sha256": "cs0kvLA8EYlOvzj1MZEIc0R6g4AViW2IK1QEePZvh6s=",
+  "server_public_key": "k7067g6sEQpctBEw4k2vjUSzrpfkbMzxCaBvPKTPZRg=",
+  "endpoint": "vpn.floydnetgroup.org:51820"
+}
